@@ -1,0 +1,12 @@
+{
+  "name": "myanimesorter",
+  "version": "1.0.0",
+  "description": "MyAnimeList Plan to Watch picker with cookie persistence",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

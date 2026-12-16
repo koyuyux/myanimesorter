@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyAnimeSorter — Plan to Watch Picker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="mal-wrapper">
+    <!-- Top Brand Bar -->
+    <header class="mal-topbar">
+      <a href="/" class="mal-logo">MyAnimeSorter</a>
+    </header>
+
+    <!-- Classic MAL Blue Nav + Search Bar -->
+    <nav class="mal-navbar" aria-label="Navegação e busca">
+      <ul class="mal-nav-links">
+        <li><span class="mal-nav-item active">Plan to Watch</span></li>
+      </ul>
+
+      <form id="search-form" class="mal-search-form">
+        <label for="username-input" class="sr-only">Usuário do MyAnimeList</label>
+        <input
+          id="username-input"
+          type="text"
+          placeholder="Usuário do MyAnimeList (ex: koyuyu)"
+          autocomplete="username"
+          required
+        />
+        <button type="submit" id="fetch-btn" class="mal-search-submit">Buscar</button>
+      </form>
+    </nav>
+
+    <!-- Subheader Title Bar -->
+    <div class="mal-subheader">
+      <h1 id="page-heading">Plan to Watch Picker</h1>
+      <span id="header-meta" class="mal-subheader-meta">Informe um usuário público para carregar a lista</span>
+    </div>
+
+    <div id="status-message" class="mal-status hidden" role="status" aria-live="polite"></div>
+
+    <!-- Empty State before search -->
+    <section id="empty-state" class="mal-empty-box">
+      <div class="mal-section-header">
+        <h2>Como usar</h2>
+      </div>
+      <p>Digite o nome de usuário do MyAnimeList na barra azul acima e clique em <strong>Buscar</strong>.</p>
+    </section>
+
+    <!-- Classic MAL 2-Column Profile Layout -->
+    <main id="workspace" class="mal-profile-layout hidden">
+      <!-- Left Sidebar -->
+      <aside class="mal-sidebar">
+        <div class="mal-user-box">
+          <div class="mal-avatar-frame" id="sidebar-frame">
+            <div class="mal-avatar-placeholder" id="avatar-initial">MAL</div>
+            <a id="sidebar-cover-link" href="#" target="_blank" rel="noopener noreferrer" class="mal-sidebar-cover-link hidden">
+              <img id="sidebar-cover-img" src="" alt="" />
+              <span id="sidebar-cover-caption" class="mal-sidebar-cover-caption"></span>
+            </a>
+          </div>
+          <div class="mal-sidebar-actions">
+            <button type="button" id="random-btn" class="mal-btn mal-btn-primary">
+              Sortear Anime para Ver
+            </button>
+            <button type="button" id="top-score-btn" class="mal-btn mal-btn-secondary">
+              Selecionar Maior Nota
+            </button>
+          </div>
+        </div>
+
+        <div class="mal-side-block">
+          <div class="mal-side-row">
+            <span class="mal-muted">Usuário</span>
+            <strong id="display-username"></strong>
+          </div>
+          <div class="mal-side-row">
+            <span class="mal-muted">Plan to Watch</span>
+            <span id="anime-count">0</span>
+          </div>
+          <div class="mal-side-row">
+            <span class="mal-muted">Nota Média</span>
+            <span id="avg-score">-</span>
+          </div>
+        </div>
+
+        <div class="mal-side-block">
+          <h3 class="mal-side-title">Filtrar &amp; Ordenar</h3>
+          <div class="mal-side-controls">
+            <input
+              id="filter-input"
+              type="search"
+              placeholder="Filtrar por título..."
+              aria-label="Filtrar animes por título"
+            />
+            <select id="genre-select" aria-label="Filtrar por gênero">
+              <option value="">Todos os gêneros</option>
+            </select>
+            <select id="sort-select" aria-label="Ordenar lista">
+              <option value="default">Ordem da lista</option>
+              <option value="score-desc">Maior nota primeiro</option>
+              <option value="score-asc">Menor nota primeiro</option>
+              <option value="episodes-asc">Menos episódios</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Content -->
+      <div class="mal-main-content">
+        <!-- Spotlight (styled like MAL Last Anime Updates) -->
+        <section id="spotlight-card" class="mal-section hidden" aria-live="polite">
+          <div class="mal-section-header">
+            <h2 id="spotlight-tag">Anime Sorteado</h2>
+            <a id="spotlight-link" href="#" target="_blank" rel="noopener noreferrer" class="mal-header-link">
+              Abrir no MyAnimeList
+            </a>
+          </div>
+          <div class="mal-spotlight-row">
+            <img id="spotlight-img" src="" alt="" class="mal-spotlight-img" />
+            <div class="mal-spotlight-details">
+              <a id="spotlight-title-link" href="#" target="_blank" rel="noopener noreferrer" class="mal-spotlight-title"></a>
+              <div class="mal-spotlight-bar">
+                <span class="mal-bar-fill"></span>
+              </div>
+              <div class="mal-spotlight-meta">
+                <span id="spotlight-score"></span>
+                <span>&middot;</span>
+                <span id="spotlight-episodes"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Plan to Watch Grid (styled like MAL Favorites / Anime Grid) -->
+        <section class="mal-section">
+          <div class="mal-section-header">
+            <h2>Plan to Watch (<span id="visible-count">0</span>)</h2>
+            <a id="mal-list-link" href="#" target="_blank" rel="noopener noreferrer" class="mal-header-link">
+              Ver no MyAnimeList
+            </a>
+          </div>
+          <div id="anime-grid" class="mal-anime-grid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
